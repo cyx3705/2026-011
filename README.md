@@ -1,5 +1,7 @@
 # 反转皮纳维亚构型
 
+[English · A short proof of the crossing bound for the Reversed Pinavia configuration](./ANNULUS.en.md)
+
 **2026-011 · 任意 n 岔顺时针环岛的车道拓扑与两相位控制**
 
 五条路交在一起，能不能在进岛前就选好车道，沿线一直开到出口？**反转皮纳维亚构型**让相邻右转车辆走外侧旁路，其余车辆顺时针绕行。主环车道按一条规则从外向内排列。**越早出岛的车越靠外，同一出口的车中，全程经过的环段越少就越靠外。**

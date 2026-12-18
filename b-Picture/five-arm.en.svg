@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="560" viewBox="0 0 940 560" role="img" aria-labelledby="title desc">
+  <title id="title">Lane connections and signal phases at one arm of a five-arm ring</title>
+  <desc id="desc">Ring traffic moves from right to left. In phase 1, A4, A3 and A2 lead to D2, D5 and D7. In phase 2, C2 through C7 lead to B1, B2, B3, D3, D4 and D6 in that order. The three entering paths cross 3, 5 and 6 phase 2 paths.</desc>
+  <defs>
+    <marker id="in" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L11 5.5 0 11Z" fill="#1365b6"/></marker>
+    <marker id="ring" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L11 5.5 0 11Z" fill="#ae4a12"/></marker>
+    <marker id="bypass" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#536274"/></marker>
+  </defs>
+  <rect width="940" height="560" rx="14" fill="#f7f9fc"/>
+  <g font-family="Arial, Microsoft YaHei, sans-serif" font-size="18" fill="#172e45" text-anchor="middle">
+    <text x="85" y="36">Downstream</text><text x="470" y="36">Central island above · Ring traffic moves left</text><text x="855" y="36">Upstream</text>
+    <rect x="62" y="54" width="816" height="350" rx="10" fill="#fff" stroke="#dbe4ed"/>
+    <g fill="none" stroke-width="3.5">
+      <g stroke="#ae4a12" marker-end="url(#ring)">
+        <path d="M878 314L359 404"/><path d="M878 267L241 404"/><path d="M878 220L127 404"/>
+        <path d="M878 173L62 267"/><path d="M878 126L62 220"/><path d="M878 79L62 126"/>
+      </g>
+      <g stroke="#1365b6" marker-end="url(#in)">
+        <path d="M467 404L62 314"/><path d="M581 404L62 173"/><path d="M699 404L62 79"/>
+      </g>
+      <g stroke="#536274" stroke-width="2.8" stroke-dasharray="7 5" marker-end="url(#bypass)">
+        <path d="M62 361L127 404"/><path d="M813 404L878 361"/>
+      </g>
+    </g>
+    <g font-weight="bold">
+      <text x="33" y="85">D7</text><text x="33" y="132">D6</text><text x="33" y="179">D5</text>
+      <text x="33" y="226">D4</text><text x="33" y="273">D3</text><text x="33" y="320">D2</text><text x="33" y="367">D1</text>
+      <text x="907" y="85">C7</text><text x="907" y="132">C6</text><text x="907" y="179">C5</text>
+      <text x="907" y="226">C4</text><text x="907" y="273">C3</text><text x="907" y="320">C2</text><text x="907" y="367">C1</text>
+      <text x="127" y="430">B3</text><text x="241" y="430">B2</text><text x="359" y="430">B1</text>
+      <text x="467" y="430">A4</text><text x="581" y="430">A3</text><text x="699" y="430">A2</text><text x="813" y="430">A1</text>
+    </g>
+    <path d="M98 448H384M440 448H842" stroke="#b5c4d2" stroke-width="2"/>
+    <text x="241" y="476">Exit ↓</text><text x="641" y="476">Entry ↑</text>
+    <g text-anchor="start">
+      <path d="M98 518H152" stroke="#1365b6" stroke-width="4" marker-end="url(#in)"/><text x="166" y="525">Phase 1 · Enter</text>
+      <path d="M352 518H406" stroke="#ae4a12" stroke-width="4" marker-end="url(#ring)"/><text x="420" y="525">Phase 2 · Continue or exit</text>
+      <path d="M666 518H720" stroke="#536274" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#bypass)"/><text x="734" y="525">Right-turn bypass</text>
+    </g>
+  </g>
+</svg>

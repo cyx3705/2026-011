@@ -1,6 +1,6 @@
 # 把环岛剪开看　全环交叉数下界的短证明
 
-[技术简报](./TECHNICAL-BRIEF.md) · [模型与逆序数证明](./OPTIMALITY.md) · [文献对照](./RESEARCH-NOTES.md)
+[English version](./ANNULUS.en.md) · [技术简报](./TECHNICAL-BRIEF.md) · [模型与逆序数证明](./OPTIMALITY.md) · [文献对照](./RESEARCH-NOTES.md)
 
 **先记住一个事实。** 把环岛沿顺时针方向展开，两条线如果按“甲进、乙进、甲出、乙出”的次序接在同一条边上，就躲不开一次交叉。下面只数这种交替，不需要枚举车道排列。
 
