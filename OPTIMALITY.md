@@ -2,6 +2,8 @@
 
 [技术简报](./TECHNICAL-BRIEF.md)的数学附录 · 采用原稿手写修正后的车道编号
 
+只想了解全环下界的读者可先读[环带短证明](./ANNULUS.md)。本篇的逆序数证明还能算出每种排列超出下界多少。
+
 **定理。** 在下述平面专用车道模型中，令 $n\ge 3$、$m=n-2$，记 $X_i$ 为第 $i$ 个接入口的交叉路径对数。所有环段的车道顺序可以分别选取。则
 
 $$
@@ -147,6 +149,7 @@ lean -DwarningAsError=true Roundabout.lean
 | --- | --- |
 | `endpointOrder`、`referenceDistinct` | 比较结果与上表端点次序一致，参考排名没有重复 |
 | `mixed`、`closedForm` | 从跨组标签对计数推出平方和及其闭式 |
+| `offsetCount`、`minSum` | 复核环带短证明的整数偏移计数和双重求和恒等式 |
 | `localBalance`、`ringBalance` | 单口逆序恒等式与闭环求和恒等式 |
 | `rankedOptimal` | 参考排列达到最小总数，每口恰为 $S_m$，任意排列至少一口达到或超过 $S_m$，指定两组各自无交叉 |
 | `unavoidable` | $m\ge 1$ 时，出岛线 $(0,1)$ 与进岛线 $(1,1)$ 必交叉 |

@@ -4,7 +4,7 @@
 
 方案构思于 2025 年（作者自述） · [项目资料](./README.md) · [复核脚本](./verify_roundabout.py)
 
-[最优性证明](./OPTIMALITY.md) · [Lean 4 形式化证明](./formal/Roundabout.lean)
+[环带短证明](./ANNULUS.md) · [最优性与唯一性证明](./OPTIMALITY.md) · [Lean 4 形式化证明](./formal/Roundabout.lean)
 
 五条道路汇入同一个环岛，每个入口都要去往其余四个出口。能否让驾驶员在进岛前选定目的地，沿一条连续路径驶出，同时让每个接入口只用两组信号分离机动车交叉冲突？
 

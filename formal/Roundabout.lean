@@ -95,6 +95,34 @@ theorem mixed (m : Nat) :
       rw [sSwap]; simp only [Nat.lt_succ_iff]
     _ = _ := by simp only [sCut, revSquares]
 
+theorem sConst (n k : Nat) : s n (fun _ => k) = n*k := by
+  induction n with
+  | zero => simp [s]
+  | succ n ih => rw [s, ih, Nat.succ_mul]
+
+-- In the unfolded annulus the second route starts k stations later.
+-- The endpoints alternate exactly for 1 ≤ k ≤ a and a < k+b.
+theorem offsetCount (a b : Nat) :
+    s a (fun i => if a < (i+1)+b then 1 else 0) = min a b := by
+  have h : s a (fun i => if a < (i+1)+b then 1 else 0) =
+           s a (fun i => if a-b ≤ i then 1 else 0) := by
+    apply sCong; intro i _
+    simp only [show a < (i+1)+b ↔ a-b ≤ i by omega]
+  rw [h, sCut, Nat.mul_one]; omega
+
+theorem minSum (m : Nat) :
+    s m (fun i => s m (fun j => min (i+1) (j+1))) = squares m := by
+  rw [← mixed]
+  apply sCong; intro i _
+  rw [sSwap (i+1) m]
+  apply sCong; intro j _
+  have h := sExtend (min (i+1) (j+1)) (i+1) (by omega) (fun _ => 1)
+  rw [sConst] at h
+  rw [Nat.mul_one] at h
+  rw [h]
+  apply sCong; intro t ht
+  simp only [show t < min (i+1) (j+1) ↔ t ≤ j by omega]
+
 abbrev Lane := Nat × Nat
 -- On lexicographically increasing pairs, true means the pair is reversed.
 -- The lower bound holds even for arbitrary bits, hence for every permutation.
@@ -259,11 +287,6 @@ def canonical : Nat → OrderBits := fun _ => standard
 
 theorem canonicalCost (m i : Nat) : cost m canonical i = squares m :=
   standardCount m
-
-theorem sConst (n k : Nat) : s n (fun _ => k) = n*k := by
-  induction n with
-  | zero => simp [s]
-  | succ n ih => rw [s, ih, Nat.succ_mul]
 
 theorem optimal (m : Nat) (L : Nat → OrderBits) :
     total m canonical = (m+2) * squares m ∧ total m canonical ≤ total m L := by
@@ -439,6 +462,8 @@ example : total 3 canonical = 70 := by decide
 
 end Roundabout
 
+#print axioms Roundabout.offsetCount
+#print axioms Roundabout.minSum
 #print axioms Roundabout.endpointOrder
 #print axioms Roundabout.referenceDistinct
 #print axioms Roundabout.rankedOptimal

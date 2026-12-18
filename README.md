@@ -15,6 +15,7 @@
 ## 资料导航
 
 - [技术简报](./TECHNICAL-BRIEF.md)给出车道规则、五岔走法和仿真数据。
+- [把环岛剪开看](./ANNULUS.md)用两辆车的进出次序解释五岔口为什么至少有 70 次交叉，再推广到任意岔数。
 - [数学附录](./OPTIMALITY.md)给出最优性、唯一性的条件和证明，附 [Lean 4 源码](./formal/Roundabout.lean)。
 - [研究记录](./RESEARCH-NOTES.md)整理首创性查证、交叉计数、数列与杂耍数学的联系及待验证问题。
 - 在完整仓库根目录运行 `python verify_roundabout.py`，可[复核车道连接与归档仿真指标](./verify_roundabout.py)。

@@ -107,6 +107,31 @@ def five_arm_check():
           "repeated layout: optimal / bipartite optimal / fixed groups =", best, two_groups, fixed)
 
 
+def annulus_check(n, per_arm):
+    """从端点坐标计算环带交数，与起点偏移计数和实际排列独立核对。"""
+    m = n - 2
+    period = 2 * m * n
+    # 每个口沿顺时针先排进岛端（长到短），再排出岛端（短到长）。
+    arcs = [(2*m*i + m-d, 2*m*(i+d) + m+d-1)
+            for i in range(n) for d in range(1, m+1)]
+    assert len({z % period for arc in arcs for z in arc}) == period
+    intersections = twice = 0
+    for (a, b), (c, d) in combinations(arcs, 2):
+        if b-a > d-c:
+            a, b, c, d = c, d, a, b
+        # Baur–Marsh 命题 3.5。较短弧不足一周，每类端点至多有一个平移落在开区间内。
+        hits = sum(0 < (z-a) % period < b-a for z in (c, d))
+        intersections += hits
+        twice += hits == 2
+    offsets = [[sum(k+b > a for k in range(1, a+1)) for b in range(1, m+1)]
+               for a in range(1, m+1)]
+    assert offsets == [[min(a, b) for b in range(1, m+1)] for a in range(1, m+1)]
+    assert intersections == n * sum(map(sum, offsets)) == n * per_arm
+    if n == 5:
+        assert (intersections, twice) == (70, 10)
+        print("n=5 annulus:", offsets, "total:", intersections, "pairs crossing twice:", twice)
+
+
 def stored_runs(folder, start):
     base = Path(__file__).resolve().parent / "b-LFSFils" / folder
     network = ElementTree.parse(base / "普通路网模拟.inpx")
@@ -131,9 +156,11 @@ if __name__ == "__main__":
         raise RuntimeError("请在启用断言的模式下运行，不要使用 -O。")
     for arms in range(3, 101):
         lanes, pairs = verify(arms)
+        if arms <= 25:
+            annulus_check(arms, pairs)
         if arms <= 7:
             print(f"n={arms}  L={lanes}  X={pairs}")
-    print("n=3..100 OK")
+    print("n=3..100 lane orders OK; n=3..25 annulus OK")
     five_arm_check()
     stored_runs("普通环岛模拟", 13)
     stored_runs("类移位左转环岛", 35)

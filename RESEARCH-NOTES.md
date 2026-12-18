@@ -35,6 +35,15 @@ pinavia · 2026 年 12 月 19 日整理 · [回到首页](./README.md) · [技�
 
 **首创性仍待查。** 可以公开复核的是一套给定岔数就能画出所有连接的规则，以及它在固定路径条件下的最优性。需要进一步比较在先方案是否能通过重编号、镜像或反向阅读得到同一组连接，是否已经证明了同样的极值和唯一性。
 
+## 环带、线路排序与交通控制
+
+**同一张图可以问三个问题。** 两条路线是否躲得开？所有路线怎样排才能一起达到下界？实际车辆应在什么时候通过？三者分别对应几何交数、组合优化和交通信号控制。
+
+1. Karin Baur、Bethany Rose Marsh，[*A geometric model of tube categories*](https://doi.org/10.1016/j.jalgebra.2012.04.009)，*Journal of Algebra* 362（2012），178–191。[预印本第 9–10 页，命题 3.5 与推论 3.6](https://arxiv.org/pdf/1011.0743#page=9)给出环带上两条弧的几何交数算法。[本项目的短证明](./ANNULUS.md)把进、出岛车道分别标在外边界上，按两条路线的长度求和，再给出同时取等的排列。该文没有直接陈述本项目的环岛公式。
+2. Martin Nöllenburg，[*An Improved Algorithm for the Metro-Line Crossing Minimization Problem*](https://ac.tuwien.ac.at/publication/an-improved-algorithm-for-the-metro-line-crossing-minimization-problem/)，Graph Drawing（GD 2009），LNCS 5849（2010），381–392。[作者稿第 7 页，引理 2](https://i11www.iti.kit.edu/extra/publications/n-iamlc-10.pdf#page=7)研究线路终点所在侧已指定时，怎样判断沿共同路段发生的交叉是否不可避免。该文优化地铁线路图的视觉交叉。本项目另有固定进出口次序、闭环绕行和同相位无交叉的要求，短证明不依赖这条引理。
+
+交通领域也长期使用组合方法。K. E. Stoffers 在 [*Scheduling of Traffic Lights – A New Approach*](https://trid.trb.org/View/113852) 中从车流两两之间的冲突出发寻找可行相位。Serafini 和 Ukovich 在 [1989 年的固定配时研究](https://www.sciencedirect.com/science/article/pii/0377221789903184)中把绿灯时长、冲突与协调约束放进同一个网络模型。本项目把问题往前推了一步。在给车流配时之前，先改变车道次序，能少掉多少交叉？检索时可分别使用 *geometric intersection number*、*metro-line crossing minimization* 和 *traffic signal phase scheduling*。
+
 ## 哪一种“冲突”有公式
 
 - 本项目数每个接入口中端点先后次序翻转的路径对。即使信号灯把双方完全错开放行，这对线路仍然画成交叉。
