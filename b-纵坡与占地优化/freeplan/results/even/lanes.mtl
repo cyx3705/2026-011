@@ -1,0 +1,6 @@
+newmtl upper
+Kd 0.07 0.38 0.73
+newmtl lower
+Kd 0.77 0.34 0.12
+newmtl bypass
+Kd 0.47 0.55 0.62
